@@ -52,10 +52,24 @@ export default {
       await this.loadFlowers();
     },
   },
+  computed: {
+    CalculateAngiosperm() {
+      let changeAngio = 0;
+      for (let i = 0; i < this.flowers.length; i++) {
+        if (this.flowers[i].isAngiosperm === true) changeAngio++;
+      }
+      return changeAngio;
+    },
+    AllFlowersCount() {
+      return this.flowers.length;
+    },
+  },
 };
 </script>
 
 <template>
+  <h3>Nyitvatermok: {{ CalculateAngiosperm }}</h3>
+  <h3>Osszes Virag: {{ AllFlowersCount }}</h3>
   <table>
     <thead>
       <tr>
