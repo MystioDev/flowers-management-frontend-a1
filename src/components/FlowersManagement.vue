@@ -25,6 +25,25 @@ export default {
       this.flowers = await GetFlowers();
     },
     async CreateFlowers() {
+      if (!this.newFLower.name) {
+        alert("nev megadasa kotelezo");
+        return;
+      }
+
+      if (!this.newFLower.color) {
+        alert("color megadasa kotelezo");
+        return;
+      }
+
+      if (!this.newFLower.image) {
+        alert("image megadasa kotelezo");
+        return;
+      }
+
+      if (this.newFLower.isAngiosperm === undefined) {
+        alert("isangiosperm megadasa kotelezo");
+        return;
+      }
       await PostFLowers(this.newFLower);
       await this.loadFlowers();
     },
