@@ -24,6 +24,10 @@ export default {
     async loadFlowers() {
       this.flowers = await GetFlowers();
     },
+    async CreateFlowers() {
+      await PostFLowers(this.newFLower);
+      await this.loadFlowers();
+    },
   },
 };
 </script>
@@ -49,4 +53,25 @@ export default {
       </tr>
     </tbody>
   </table>
+
+  <form @submit.prevent="CreateFlowers">
+    <label for="name">Nev</label>
+    <input type="text" name="name" v-model="newFLower.name" required />
+
+    <label for="color">color</label>
+    <input type="text" name="color" v-model="newFLower.color" required />
+
+    <label for="image">Image</label>
+    <input type="text" name="image" v-model="newFLower.image" required />
+
+    <label for="isangiosperm">isangiosperm</label>
+    <input
+      type="checkbox"
+      name="isangiosperm"
+      v-model="newFLower.isAngiosperm"
+      required
+    />
+
+    <button>Bekuldes</button>
+  </form>
 </template>
