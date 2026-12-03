@@ -1,5 +1,5 @@
 <script setup>
-import { GetFlowers, PostFLowers } from "./flowers";
+import { DeleteFLowers, GetFlowers, PostFLowers } from "./flowers";
 </script>
 
 <script>
@@ -28,6 +28,10 @@ export default {
       await PostFLowers(this.newFLower);
       await this.loadFlowers();
     },
+    async Delete(id) {
+      await DeleteFLowers(id);
+      await this.loadFlowers();
+    },
   },
 };
 </script>
@@ -50,6 +54,7 @@ export default {
         <td>{{ flower.color }}</td>
         <td><img :src="flower.image" :alt="flower.name" /></td>
         <td>{{ flower.isAngiosperm }}</td>
+        <td><button @click="Delete(flower.id)">Delete</button></td>
       </tr>
     </tbody>
   </table>
